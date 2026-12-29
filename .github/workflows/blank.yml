@@ -1,36 +1,668 @@
-# This is a basic workflow to help you get started with Actions
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrameCraft Lanka | ඔබේ වටිනා මතකයන් සුන්දරව රාමු කරගන්න</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Sinhala -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Sinhala"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fdf8f3',
+                            100: '#faeee0',
+                            200: '#f4d9be',
+                            500: '#c88346',
+                            600: '#b36b32',
+                            700: '#945328',
+                            800: '#784426',
+                            900: '#2d1e15',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar for cart drawer */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f5f4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d6d3d1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a29e;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased selection:bg-brand-200 selection:text-brand-900">
 
-name: CI
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-brand-900 text-amber-100 flex items-center justify-center shadow-md group-hover:bg-brand-700 transition">
+                    <i class="fa-solid fa-crop-simple text-lg"></i>
+                </div>
+                <div class="leading-tight">
+                    <h1 class="text-lg font-bold text-stone-900 tracking-tight">FrameCraft <span class="text-brand-600">Lanka</span></h1>
+                    <p class="text-[10px] text-stone-500 font-medium tracking-wider uppercase">Photo Framing Studio</p>
+                </div>
+            </a>
 
-# Controls when the workflow will run
-on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+            <!-- Right Actions -->
+            <div class="flex items-center gap-3">
+                <a href="#catalog" class="hidden sm:inline-flex text-sm font-medium text-stone-600 hover:text-brand-700 px-3 py-2 rounded-lg transition">
+                    මිල ගණන් (Catalog)
+                </a>
+                <button onclick="toggleCart()" class="relative inline-flex items-center gap-2 bg-brand-900 hover:bg-brand-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition active:scale-95">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="hidden sm:inline">ඇණවුම</span>
+                    <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-amber-400 text-brand-900 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-amber-50/40 to-stone-100 border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-semibold mb-5">
+                        <i class="fa-solid fa-sparkles text-brand-600"></i>
+                        උසස් ප්‍රමිතිය • සාධාරණ මිල • ආරක්ෂිත ඇසුරුම්
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-stone-900 leading-[1.25] tracking-tight mb-5">
+                        ඔබේ වටිනා මතකයන් <span class="text-brand-600">සුන්දරව</span> රාමු කරගන්න
+                    </h2>
+                    <p class="text-base sm:text-lg text-stone-600 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Crystal Laminate, Glass Frame සහ Flymount Frame — ඔබේ නිවසටම ආරක්ෂිතව කුරියර් මගින් හෝ පැමිණ ලබාගත හැක. පැහැදිලි මිල ගණන් සමඟ පහසුවෙන් WhatsApp හරහා ඇණවුම් කරන්න.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                        <a href="#catalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-7 py-3.5 rounded-xl shadow-md hover:shadow-lg transition">
+                            <span>රාමු වර්ග බලන්න</span>
+                            <i class="fa-solid fa-arrow-down text-sm"></i>
+                        </a>
+                        <button onclick="toggleCart()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 font-semibold px-7 py-3.5 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-emerald-600 text-lg"></i>
+                            <span>ඉක්මනින් ඇණවුම් කරන්න</span>
+                        </button>
+                    </div>
+                </div>
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
-jobs:
-  # This workflow contains a single job called "build"
-  build:
-    # The type of runner that the job will run on
-    runs-on: ubuntu-latest
+                <!-- Decorative Frame Gallery SVG -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-[4/3] flex items-center justify-center">
+                        <div class="absolute inset-0 bg-brand-200/30 rounded-3xl blur-2xl"></div>
+                        <svg viewBox="0 0 400 300" class="relative w-full h-full drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Large Frame (Center Back) -->
+                            <rect x="115" y="25" width="170" height="215" rx="6" fill="#2d1e15"/>
+                            <rect x="129" y="39" width="142" height="187" fill="#fdf8f3"/>
+                            <rect x="139" y="49" width="122" height="167" fill="#e7e5e4"/>
+                            <!-- Minimal landscape inside -->
+                            <circle cx="220" cy="95" r="16" fill="#f59e0b" opacity="0.8"/>
+                            <path d="M139 175 L178 130 L215 175 Z" fill="#945328" opacity="0.7"/>
+                            <path d="M180 185 L220 140 L261 185 L261 216 L139 216 Z" fill="#57534e" opacity="0.85"/>
+                            <!-- Left Small Frame -->
+                            <rect x="25" y="105" width="105" height="130" rx="5" fill="#784426"/>
+                            <rect x="34" y="114" width="87" height="112" fill="#fafaf9"/>
+                            <rect x="42" y="122" width="71" height="96" fill="#d6d3d1"/>
+                            <circle cx="77" cy="155" r="14" fill="#c88346" opacity="0.6"/>
+                            <path d="M52 218 Q77 175 102 218 Z" fill="#784426" opacity="0.6"/>
+                            <!-- Right Small Frame (Flymount style) -->
+                            <rect x="270" y="95" width="105" height="145" rx="4" fill="#1c1917"/>
+                            <rect x="278" y="103" width="89" height="129" fill="#e7e5e4"/>
+                            <path d="M278 185 L312 150 L367 205 L367 232 L278 232 Z" fill="#b36b32" opacity="0.75"/>
+                            <circle cx="342" cy="135" r="10" fill="#fbbf24" opacity="0.85"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    # Steps represent a sequence of tasks that will be executed as part of the job
-    steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v4
+    <!-- Main Catalog Section -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <!-- Section Title & Filter Tabs -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-stone-900">අපගේ ෆ්‍රේම් වර්ග සහ මිල ගණන්</h3>
+                <p class="text-sm sm:text-base text-stone-500 mt-1">ඔබට අවශ්‍ය ප්‍රමාණය (Size) තෝරා කාර්ට් එකට එකතු කරන්න.</p>
+            </div>
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap gap-2" id="category-tabs">
+                <button data-category="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold transition bg-brand-900 text-white shadow-sm">
+                    සියල්ල (All)
+                </button>
+                <button data-category="crystal" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-white text-stone-700 border border-stone-200 hover:border-brand-500">
+                    Crystal Laminate
+                </button>
+                <button data-category="glass" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-white text-stone-700 border border-stone-200 hover:border-brand-500">
+                    Glass Frame
+                </button>
+                <button data-category="flymount" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-white text-stone-700 border border-stone-200 hover:border-brand-500">
+                    Flymount Frame
+                </button>
+            </div>
+        </div>
 
-      # Runs a single command using the runners shell
-      - name: Run a one-line script
-        run: echo Hello, world!
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <!-- Populated by JavaScript -->
+        </div>
 
-      # Runs a set of commands using the runners shell
-      - name: Run a multi-line script
-        run: |
-          echo Add other actions to build,
-          echo test, and deploy your project.
+        <!-- Delivery Info Note -->
+        <div class="mt-12 bg-amber-50 border border-amber-200 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-truck-fast text-xl"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-stone-900 text-base">බෙදාහැරීමේ ගාස්තු පිළිබඳව (Delivery Policy)</h4>
+                <p class="text-sm text-stone-600 mt-1 leading-relaxed">
+                    එක් ඇණවුමකට රාමු කිහිපයක් ඇතුළත් වුවද, අය කරනු ලබන්නේ <strong>වැඩිම කුරියර් ගාස්තුව එක් වරක් පමණි</strong>. විශාල ප්‍රමාණයේ Glass Frames (10×12 සිට 20×30 දක්වා) වීදුරු ආරක්ෂාව සඳහා කුරියර් මගින් එවනු නොලබන අතර, පැමිණ ලබාගැනීම (Pickup Only) සඳහා පමණක් ඇණවුම් කළ හැක.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-10 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2 text-stone-200 font-semibold">
+                <i class="fa-solid fa-crop-simple text-brand-500"></i>
+                <span>FrameCraft Lanka</span>
+            </div>
+            <p>© 2026 FrameCraft Lanka. සියලුම හිමිකම් ඇවිරිණි.</p>
+            <p class="text-xs text-stone-500">Prices in LKR (Rs.)</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer Overlay -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden transition-opacity opacity-0"></div>
+
+    <!-- Shopping Cart & Order Form Side Drawer -->
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-brand-600 text-lg"></i>
+                <h3 class="text-lg font-bold text-stone-900">ඔබේ ඇණවුම (Order Summary)</h3>
+            </div>
+            <button onclick="toggleCart()" class="w-9 h-9 rounded-lg hover:bg-stone-200 flex items-center justify-center text-stone-600 transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Scrollable Body -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="space-y-3">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Pickup Only Warning -->
+            <div id="pickup-warning" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-3.5 text-xs text-rose-800 flex items-start gap-2.5">
+                <i class="fa-solid fa-triangle-exclamation text-rose-600 text-sm mt-0.5 flex-shrink-0"></i>
+                <div>
+                    <strong class="block font-semibold mb-0.5">පැමිණ ලබාගත යුතු රාමු අඩංගුයි (Pickup Only)</strong>
+                    ඔබ තෝරා ඇති ඇතැම් Glass Frame ප්‍රමාණයන් කුරියර් මගින් එවනු නොලැබේ. ඒවා අපගේ ආයතනයට පැමිණ ලබාගත යුතුය.
+                </div>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div id="cart-summary-box" class="bg-stone-50 border border-stone-200 rounded-xl p-4 space-y-2.5 text-sm hidden">
+                <div class="flex justify-between text-stone-600">
+                    <span>එකතුව (Subtotal)</span>
+                    <span id="summary-subtotal" class="font-medium text-stone-900">Rs. 0</span>
+                </div>
+                <div class="flex justify-between text-stone-600">
+                    <span>කුරියර් ගාස්තුව (Delivery Fee)</span>
+                    <span id="summary-delivery" class="font-medium text-stone-900">Rs. 0</span>
+                </div>
+                <div class="pt-2.5 border-t border-stone-200 flex justify-between items-center">
+                    <span class="font-bold text-stone-900 text-base">මුළු ගාස්තුව (Grand Total)</span>
+                    <span id="summary-total" class="font-bold text-brand-700 text-lg">Rs. 0</span>
+                </div>
+            </div>
+
+            <!-- Customer Order Form -->
+            <form id="order-form" class="space-y-4 hidden">
+                <h4 class="font-bold text-stone-900 text-sm border-b border-stone-200 pb-2">
+                    <i class="fa-regular fa-user text-brand-600 mr-1.5"></i> පාරිභෝගික තොරතුරු (Order Details)
+                </h4>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">නම (Name) *</label>
+                    <input type="text" id="cust-name" required placeholder="උදා: කසුන් පෙරේරා"
+                        class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">දුරකථන අංකය (Phone Number) *</label>
+                    <input type="tel" id="cust-phone" required placeholder="07X XXX XXXX"
+                        class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">ලිපිනය සහ නගරය (Address / City) *</label>
+                    <textarea id="cust-address" rows="2" required placeholder="ඔබේ සම්පූර්ණ ලිපිනය (Pickup නම් 'Pickup' ලෙස සඳහන් කරන්න)"
+                        class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">ගෙවීම් ක්‍රමය (Payment Method)</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="flex items-center gap-2 p-2.5 border border-stone-300 rounded-xl cursor-pointer hover:bg-stone-50 text-xs font-medium has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
+                            <input type="radio" name="payment" value="Cash on Delivery (COD)" checked class="accent-brand-600">
+                            <span>Cash on Delivery</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2.5 border border-stone-300 rounded-xl cursor-pointer hover:bg-stone-50 text-xs font-medium has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
+                            <input type="radio" name="payment" value="Bank Transfer" class="accent-brand-600">
+                            <span>Bank Transfer</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">ඡායාරූපය පිළිබඳ සටහන (Photo Note)</label>
+                    <textarea id="cust-note" rows="2" placeholder="WhatsApp හරහා ඇණවුම යැවූ පසු ඔබේ ඡායාරූපය (Photo) මෙහිම එවන්න..."
+                        class="w-full px-3.5 py-2 text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition"></textarea>
+                    <p class="text-[11px] text-stone-500 mt-1">
+                        <i class="fa-solid fa-circle-info text-brand-500"></i> WhatsApp බොත්තම ක්ලික් කර පණිවිඩය යැවූ පසු ඔබට රාමු කිරීමට අවශ්‍ය Photo එක චැට් එකට Upload කරන්න.
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Drawer Footer CTA -->
+        <div id="cart-footer" class="p-4 border-t border-stone-200 bg-white hidden">
+            <button onclick="sendWhatsAppOrder()" class="w-full flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-md hover:shadow-lg transition active:scale-[0.99]">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Order via WhatsApp (ඇණවුම් කරන්න)</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Custom Toast Message Box (No alert()) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-stone-900 text-white text-sm font-medium px-5 py-3 rounded-xl shadow-xl flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <script>
+        // ==========================================
+        // CONFIGURATION: Replace with your WhatsApp number (with country code, no '+')
+        // ==========================================
+        const WHATSAPP_NUMBER = '947XXXXXXXX'; // e.g., '94771234567'
+
+        // ==========================================
+        // PRODUCT CATALOG DATA
+        // ==========================================
+        const PRODUCTS = [
+            // Crystal Laminate Frame
+            { id: 'cl-6x4', category: 'crystal', categoryName: 'Crystal Laminate Frame', size: '6×4', w: 4, h: 6, price: 850, delivery: 450, pickupOnly: false },
+            { id: 'cl-6x8', category: 'crystal', categoryName: 'Crystal Laminate Frame', size: '6×8', w: 6, h: 8, price: 1100, delivery: 450, pickupOnly: false },
+            { id: 'cl-8x10', category: 'crystal', categoryName: 'Crystal Laminate Frame', size: '8×10', w: 8, h: 10, price: 1600, delivery: 450, pickupOnly: false },
+            { id: 'cl-8x12', category: 'crystal', categoryName: 'Crystal Laminate Frame', size: '8×12', w: 8, h: 12, price: 1750, delivery: 450, pickupOnly: false },
+            { id: 'cl-10x15', category: 'crystal', categoryName: 'Crystal Laminate Frame', size: '10×15', w: 10, h: 15, price: 2350, delivery: 550, pickupOnly: false },
+            { id: 'cl-12x18', category: 'crystal', categoryName: 'Crystal Laminate Frame', size: '12×18', w: 12, h: 18, price: 2900, delivery: 550, pickupOnly: false },
+
+            // Glass Frame
+            { id: 'gl-6x4', category: 'glass', categoryName: 'Glass Frame', size: '6×4', w: 4, h: 6, price: 650, delivery: 350, pickupOnly: false },
+            { id: 'gl-5x7', category: 'glass', categoryName: 'Glass Frame', size: '5×7', w: 5, h: 7, price: 800, delivery: 350, pickupOnly: false },
+            { id: 'gl-6x8', category: 'glass', categoryName: 'Glass Frame', size: '6×8', w: 6, h: 8, price: 900, delivery: 350, pickupOnly: false },
+            { id: 'gl-8x10', category: 'glass', categoryName: 'Glass Frame', size: '8×10', w: 8, h: 10, price: 1200, delivery: 450, pickupOnly: false },
+            { id: 'gl-8x12', category: 'glass', categoryName: 'Glass Frame', size: '8×12', w: 8, h: 12, price: 1300, delivery: 450, pickupOnly: false },
+            { id: 'gl-10x12', category: 'glass', categoryName: 'Glass Frame', size: '10×12', w: 10, h: 12, price: 1450, delivery: 0, pickupOnly: true },
+            { id: 'gl-10x15', category: 'glass', categoryName: 'Glass Frame', size: '10×15', w: 10, h: 15, price: 1550, delivery: 0, pickupOnly: true },
+            { id: 'gl-12x15', category: 'glass', categoryName: 'Glass Frame', size: '12×15', w: 12, h: 15, price: 2000, delivery: 0, pickupOnly: true },
+            { id: 'gl-12x18', category: 'glass', categoryName: 'Glass Frame', size: '12×18', w: 12, h: 18, price: 2200, delivery: 0, pickupOnly: true },
+            { id: 'gl-16x24', category: 'glass', categoryName: 'Glass Frame', size: '16×24', w: 16, h: 24, price: 4800, delivery: 0, pickupOnly: true },
+            { id: 'gl-20x30', category: 'glass', categoryName: 'Glass Frame', size: '20×30', w: 20, h: 30, price: 7500, delivery: 0, pickupOnly: true },
+
+            // Flymount Frame
+            { id: 'fm-8x10', category: 'flymount', categoryName: 'Flymount Frame', size: '8×10', w: 8, h: 10, price: 1500, delivery: 450, pickupOnly: false },
+            { id: 'fm-8x12', category: 'flymount', categoryName: 'Flymount Frame', size: '8×12', w: 8, h: 12, price: 1800, delivery: 450, pickupOnly: false },
+            { id: 'fm-10x15', category: 'flymount', categoryName: 'Flymount Frame', size: '10×15', w: 10, h: 15, price: 2150, delivery: 450, pickupOnly: false },
+            { id: 'fm-12x18', category: 'flymount', categoryName: 'Flymount Frame', size: '12×18', w: 12, h: 18, price: 3200, delivery: 450, pickupOnly: false },
+        ];
+
+        let cart = [];
+        let activeCategory = 'all';
+
+        // Format currency
+        function formatLKR(amount) {
+            return 'Rs. ' + amount.toLocaleString('en-LK');
+        }
+
+        // Generate crisp SVG mockup scaled to aspect ratio
+        function getFrameSVG(item) {
+            const maxDim = 92;
+            const ratio = item.w / item.h;
+            let fw, fh;
+            if (ratio > 1) {
+                fw = maxDim;
+                fh = maxDim / ratio;
+            } else {
+                fh = maxDim;
+                fw = maxDim * ratio;
+            }
+            const x = (140 - fw) / 2;
+            const y = (120 - fh) / 2;
+
+            // Style differences by frame type
+            if (item.category === 'crystal') {
+                return `
+                <svg viewBox="0 0 140 120" class="w-36 h-32 mx-auto drop-shadow-md">
+                    <rect x="${x}" y="${y}" width="${fw}" height="${fh}" rx="3" fill="#1c1917"/>
+                    <rect x="${x+3}" y="${y+3}" width="${fw-6}" height="${fh-6}" fill="#f5f5f4"/>
+                    <line x1="${x+4}" y1="${y+4}" x2="${x+fw-4}" y2="${y+fh-4}" stroke="#ffffff" stroke-width="6" opacity="0.5"/>
+                    <text x="70" y="${y + fh/2 + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#57534e">${item.size}"</text>
+                </svg>`;
+            } else if (item.category === 'glass') {
+                return `
+                <svg viewBox="0 0 140 120" class="w-36 h-32 mx-auto drop-shadow-md">
+                    <rect x="${x}" y="${y}" width="${fw}" height="${fh}" rx="2" fill="#784426"/>
+                    <rect x="${x+6}" y="${y+6}" width="${fw-12}" height="${fh-12}" fill="#fafaf9" stroke="#e7e5e4" stroke-width="1"/>
+                    <rect x="${x+9}" y="${y+9}" width="${fw-18}" height="${fh-18}" fill="#e0f2fe" opacity="0.45"/>
+                    <text x="70" y="${y + fh/2 + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#44403c">${item.size}"</text>
+                </svg>`;
+            } else {
+                // Flymount
+                return `
+                <svg viewBox="0 0 140 120" class="w-36 h-32 mx-auto drop-shadow-lg">
+                    <rect x="${x+4}" y="${y+4}" width="${fw}" height="${fh}" rx="2" fill="#000000" opacity="0.18"/>
+                    <rect x="${x}" y="${y}" width="${fw}" height="${fh}" rx="2" fill="#292524"/>
+                    <rect x="${x+2}" y="${y+2}" width="${fw-4}" height="${fh-4}" fill="#e7e5e4"/>
+                    <text x="70" y="${y + fh/2 + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#292524">${item.size}"</text>
+                </svg>`;
+            }
+        }
+
+        // Render Product Cards
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const filtered = activeCategory === 'all'
+                ? PRODUCTS
+                : PRODUCTS.filter(p => p.category === activeCategory);
+
+            grid.innerHTML = filtered.map(item => {
+                const badgeHTML = item.pickupOnly
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                            <i class="fa-solid fa-store text-[10px]"></i> Pickup Only - No Courier
+                       </span>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <i class="fa-solid fa-truck text-[10px]"></i> Delivery: ${formatLKR(item.delivery)}
+                       </span>`;
+
+                return `
+                <div class="bg-white rounded-2xl border border-stone-200 shadow-sm hover:shadow-md hover:border-brand-300 transition flex flex-col overflow-hidden group">
+                    <!-- SVG Preview Area -->
+                    <div class="bg-stone-50 py-5 px-4 border-b border-stone-100 flex items-center justify-center relative">
+                        <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white border border-stone-200 text-stone-600">
+                            ${item.category === 'crystal' ? 'Crystal' : item.category === 'glass' ? 'Glass' : 'Flymount'}
+                        </span>
+                        <div class="group-hover:scale-105 transition duration-300">
+                            ${getFrameSVG(item)}
+                        </div>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <h4 class="font-bold text-stone-900 text-base">${item.categoryName}</h4>
+                            <p class="text-sm text-stone-500 mt-0.5">ප්‍රමාණය (Size): <strong class="text-stone-800">${item.size}</strong></p>
+                            <div class="mt-2.5">${badgeHTML}</div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-3 border-t border-stone-100">
+                            <div>
+                                <span class="text-[11px] text-stone-400 block leading-none mb-1">මිල (Price)</span>
+                                <span class="text-lg font-bold text-brand-700">${formatLKR(item.price)}</span>
+                            </div>
+                            <button onclick="addToCart('${item.id}')" class="inline-flex items-center gap-1.5 bg-brand-900 hover:bg-brand-600 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition active:scale-95">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>එකතු කරන්න</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // Category Filter Click Handlers
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-brand-900', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+                });
+                btn.classList.remove('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+                btn.classList.add('bg-brand-900', 'text-white', 'shadow-sm');
+                activeCategory = btn.dataset.category;
+                renderProducts();
+            });
+        });
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+            const existing = cart.find(c => c.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`${product.categoryName} (${product.size}) කාර්ට් එකට එකතු විය!`, 'success');
+        }
+
+        // Adjust Quantity
+        function updateQty(productId, delta) {
+            const item = cart.find(c => c.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(c => c.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        // Remove Item
+        function removeItem(productId) {
+            cart = cart.filter(c => c.id !== productId);
+            updateCartUI();
+        }
+
+        // Calculate Totals & Render Cart
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+
+            const container = document.getElementById('cart-items-container');
+            const summaryBox = document.getElementById('cart-summary-box');
+            const form = document.getElementById('order-form');
+            const footer = document.getElementById('cart-footer');
+            const pickupWarning = document.getElementById('pickup-warning');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4">
+                        <div class="w-16 h-16 rounded-full bg-stone-100 text-stone-400 flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-bag-shopping text-2xl"></i>
+                        </div>
+                        <p class="font-semibold text-stone-700">ඔබේ ඇණවුම් ලැයිස්තුව හිස්ය</p>
+                        <p class="text-xs text-stone-500 mt-1">රාමු වර්ග තෝරා කාර්ට් එකට එකතු කරන්න.</p>
+                    </div>`;
+                summaryBox.classList.add('hidden');
+                form.classList.add('hidden');
+                footer.classList.add('hidden');
+                pickupWarning.classList.add('hidden');
+                return;
+            }
+
+            // Render cart items
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-start justify-between gap-3 p-3 rounded-xl bg-white border border-stone-200 shadow-xs">
+                    <div class="flex-1 min-w-0">
+                        <h5 class="font-semibold text-stone-900 text-sm truncate">${item.categoryName}</h5>
+                        <p class="text-xs text-stone-500">Size: <strong>${item.size}</strong> • ${formatLKR(item.price)}</p>
+                        ${item.pickupOnly
+                            ? `<span class="inline-block mt-1 text-[10px] font-semibold text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded">Pickup Only</span>`
+                            : `<span class="inline-block mt-1 text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Courier: ${formatLKR(item.delivery)}</span>`
+                        }
+                    </div>
+                    <div class="flex flex-col items-end gap-2">
+                        <button onclick="removeItem('${item.id}')" class="text-stone-400 hover:text-rose-600 text-xs transition" title="Remove">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                        <div class="flex items-center border border-stone-200 rounded-lg overflow-hidden">
+                            <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 flex items-center justify-center bg-stone-50 hover:bg-stone-200 text-stone-700 text-xs font-bold">-</button>
+                            <span class="w-7 text-center text-xs font-semibold">${item.qty}</span>
+                            <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 flex items-center justify-center bg-stone-50 hover:bg-stone-200 text-stone-700 text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Calculations
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const hasPickupOnly = cart.some(item => item.pickupOnly);
+            const courierItems = cart.filter(item => !item.pickupOnly);
+            const deliveryFee = courierItems.length > 0
+                ? Math.max(...courierItems.map(item => item.delivery))
+                : 0;
+            const grandTotal = subtotal + deliveryFee;
+
+            if (hasPickupOnly) {
+                pickupWarning.classList.remove('hidden');
+            } else {
+                pickupWarning.classList.add('hidden');
+            }
+
+            document.getElementById('summary-subtotal').textContent = formatLKR(subtotal);
+            document.getElementById('summary-delivery').textContent = deliveryFee > 0 ? formatLKR(deliveryFee) : 'Rs. 0 (Pickup Only)';
+            document.getElementById('summary-total').textContent = formatLKR(grandTotal);
+
+            summaryBox.classList.remove('hidden');
+            form.classList.remove('hidden');
+            footer.classList.remove('hidden');
+        }
+
+        // Toggle Cart Drawer
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isOpen = !drawer.classList.contains('translate-x-full');
+
+            if (isOpen) {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            } else {
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    drawer.classList.remove('translate-x-full');
+                }, 10);
+            }
+        }
+
+        // Send Order via WhatsApp
+        function sendWhatsAppOrder() {
+            if (cart.length === 0) return;
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const note = document.getElementById('cust-note').value.trim();
+            const payment = document.querySelector('input[name="payment"]:checked').value;
+
+            if (!name || !phone || !address) {
+                showToast('කරුණාකර ඔබේ නම, දුරකථන අංකය සහ ලිපිනය ඇතුළත් කරන්න.', 'error');
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const hasPickupOnly = cart.some(item => item.pickupOnly);
+            const courierItems = cart.filter(item => !item.pickupOnly);
+            const deliveryFee = courierItems.length > 0 ? Math.max(...courierItems.map(item => item.delivery)) : 0;
+            const grandTotal = subtotal + deliveryFee;
+
+            let msg = `🖼️ *නව ඇණවුමක් - FrameCraft Lanka* 🖼️\n`;
+            msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+            cart.forEach((item, idx) => {
+                msg += `${idx + 1}. *${item.categoryName}* (${item.size})\n`;
+                msg += `   Qty: ${item.qty} × ${formatLKR(item.price)} = ${formatLKR(item.price * item.qty)}${item.pickupOnly ? ' [Pickup Only]' : ''}\n`;
+            });
+            msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+            msg += `• Subtotal: ${formatLKR(subtotal)}\n`;
+            msg += `• Delivery Fee: ${deliveryFee > 0 ? formatLKR(deliveryFee) : 'Rs. 0 (Pickup Only)'}\n`;
+            msg += `• *Grand Total: ${formatLKR(grandTotal)}*\n`;
+            if (hasPickupOnly) {
+                msg += `⚠️ *Note:* මෙහි Pickup Only Glass Frame අඩංගු වේ.\n`;
+            }
+            msg += `\n👤 *පාරිභෝගික තොරතුරු:*\n`;
+            msg += `• නම: ${name}\n`;
+            msg += `• දුරකථන: ${phone}\n`;
+            msg += `• ලිපිනය: ${address}\n`;
+            msg += `• ගෙවීම් ක්‍රමය: ${payment}\n`;
+            if (note) {
+                msg += `• සටහන: ${note}\n`;
+            }
+            msg += `\n📸 කරුණාකර රාමු කිරීමට අවශ්‍ය ඡායාරූපය (Photo) මෙහිම එවන්න.`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+
+        // Custom Toast Notification
+        let toastTimeout;
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const msg = document.getElementById('toast-msg');
+
+            msg.textContent = message;
+            icon.className = type === 'error'
+                ? 'fa-solid fa-circle-exclamation text-rose-400'
+                : 'fa-solid fa-circle-check text-emerald-400';
+
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 3000);
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
